@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARC-314 | GCV AUDITOR</title>
+    <style>
+        /* CONFIGURATION DES COULEURS ARC-314 */
+        :root {
+            --gold-shine: linear-gradient(135deg, #bf953f 0%, #fcf6ba 50%, #b38728 100%);
+            --neon-purple: #bf00ff;
+            --deep-black: #05000a;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            background: var(--deep-black);
+            color: white; font-family: 'Segoe UI', Arial, sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+
+        /* FOND AMBIANCE SANS SCRIPT */
+        .background-effect {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0033 0%, #05000a 100%);
+            z-index: -1;
+        }
+
+        /* LE CADRE DE L'AUDITEUR */
+        .glass-panel {
+            width: 85%; max-width: 900px;
+            padding: 50px;
+            background: rgba(15, 0, 30, 0.6);
+            backdrop-filter: blur(15px);
+            border: 2px solid #bf953f;
+            box-shadow: 0 0 40px rgba(191, 0, 255, 0.3);
+            text-align: center;
+            position: relative;
+        }
+
+        /* TEXTES */
+        .label {
+            color: var(--neon-purple);
+            text-transform: uppercase;
+            letter-spacing: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .gcv-price {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            background: var(--gold-shine);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 15px 0;
+            filter: drop-shadow(0 0 15px rgba(191, 149, 63, 0.4));
+        }
+
+        /* BARRE DE STATUT EN BAS */
+        .status-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(191, 149, 63, 0.3);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ccc;
+        }
+
+        .highlight { color: #fcf6ba; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="background-effect"></div>
+
+    <div class="glass-panel">
+        <div class="label">Global Consensus Value</div>
+        <div class="gcv-price">$314,159</div>
+        
+        <div class="status-footer">
+            <div>Node: <span class="highlight">ARC-314</span></div>
+            <div>Strategy: <span class="highlight">PIMAN VISION</span></div>
+            <div>Status: <span class="highlight">CHECKMATE</span></div>
+        </div>
+    </div>
+
+</body>
+</html>
