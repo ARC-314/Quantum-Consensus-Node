@@ -2,93 +2,96 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARC-314 | GCV AUDITOR</title>
+    <title>ARC-314 | QUANTUM AUDITOR</title>
     <style>
-        /* CONFIGURATION DES COULEURS ARC-314 */
-        :root {
-            --gold-shine: linear-gradient(135deg, #bf953f 0%, #fcf6ba 50%, #b38728 100%);
-            --neon-purple: #bf00ff;
-            --deep-black: #05000a;
-        }
-
         body, html { 
-            margin: 0; padding: 0; width: 100%; height: 100%; 
-            background: var(--deep-black);
-            color: white; font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0; padding: 0; height: 100%; 
+            background: #05000a; color: white;
+            font-family: 'Segoe UI', sans-serif;
             display: flex; align-items: center; justify-content: center;
-            overflow: hidden;
         }
 
-        /* FOND AMBIANCE SANS SCRIPT */
-        .background-effect {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, #1a0033 0%, #05000a 100%);
+        /* FOND AVEC MAILLAGE TECHNIQUE */
+        .bg {
+            position: fixed; width: 100%; height: 100%;
+            background: 
+                linear-gradient(rgba(191, 0, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(191, 0, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at center, #1a0033 0%, #05000a 100%);
+            background-size: 40px 40px, 40px 40px, 100% 100%;
             z-index: -1;
         }
 
-        /* LE CADRE DE L'AUDITEUR */
-        .glass-panel {
-            width: 85%; max-width: 900px;
-            padding: 50px;
-            background: rgba(15, 0, 30, 0.6);
-            backdrop-filter: blur(15px);
-            border: 2px solid #bf953f;
-            box-shadow: 0 0 40px rgba(191, 0, 255, 0.3);
-            text-align: center;
+        /* CADRE AUDITEUR PREMIUM */
+        .auditor-box {
             position: relative;
+            padding: 60px;
+            background: rgba(10, 0, 20, 0.8);
+            border: 1px solid #bf953f;
+            box-shadow: 0 0 50px rgba(191, 0, 255, 0.3), inset 0 0 20px rgba(191, 0, 255, 0.1);
+            text-align: center;
+            border-radius: 4px;
         }
 
-        /* TEXTES */
+        /* EFFET DE LUEUR SUR LES COINS */
+        .auditor-box::before {
+            content: ""; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border: 1px solid rgba(252, 246, 186, 0.2);
+            pointer-events: none;
+        }
+
         .label {
-            color: var(--neon-purple);
+            color: #bf00ff;
             text-transform: uppercase;
-            letter-spacing: 12px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            font-size: 1.1rem;
+            letter-spacing: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            opacity: 0.8;
         }
 
-        .gcv-price {
-            font-size: clamp(3rem, 10vw, 7rem);
+        .price {
+            font-size: 7rem;
             font-weight: 900;
-            background: var(--gold-shine);
+            background: linear-gradient(to bottom, #fcf6ba 0%, #bf953f 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin: 15px 0;
-            filter: drop-shadow(0 0 15px rgba(191, 149, 63, 0.4));
+            filter: drop-shadow(0 0 20px rgba(191, 149, 63, 0.5));
+            margin: 10px 0;
         }
 
-        /* BARRE DE STATUT EN BAS */
-        .status-footer {
+        .footer {
             margin-top: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            border-top: 1px solid rgba(191, 149, 63, 0.4);
             padding-top: 20px;
-            border-top: 1px solid rgba(191, 149, 63, 0.3);
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #ccc;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #888;
         }
 
         .highlight { color: #fcf6ba; font-weight: bold; }
+
+        /* SIGNATURE ARC314 */
+        .signature {
+            position: absolute; bottom: 10px; right: 15px;
+            font-size: 0.6rem; color: rgba(191, 149, 63, 0.5);
+            letter-spacing: 2px;
+        }
     </style>
 </head>
 <body>
-
-    <div class="background-effect"></div>
-
-    <div class="glass-panel">
+    <div class="bg"></div>
+    <div class="auditor-box">
         <div class="label">Global Consensus Value</div>
-        <div class="gcv-price">$314,159</div>
-        
-        <div class="status-footer">
-            <div>Node: <span class="highlight">ARC-314</span></div>
-            <div>Strategy: <span class="highlight">PIMAN VISION</span></div>
-            <div>Status: <span class="highlight">CHECKMATE</span></div>
+        <div class="price">$314,159</div>
+        <div class="footer">
+            <div>NODE: <span class="highlight">ARC-314</span></div>
+            <div>STRATEGY: <span class="highlight">PIMAN</span></div>
+            <div>STATUS: <span class="highlight">CHECKMATE</span></div>
         </div>
+        <div class="signature">ARC314-SYSTEM-v2.6</div>
     </div>
-
 </body>
 </html>
